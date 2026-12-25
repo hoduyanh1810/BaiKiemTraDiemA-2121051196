@@ -1,0 +1,10 @@
+@model BaiKiemTra.Models.SinhVien
+@{ ViewData["Title"] = "Xóa sinh viên"; }
+<h1>Xóa sinh viên</h1>
+<h4 class="text-danger">Bạn có chắc muốn xóa sinh viên @Model.HoTen (@Model.MaSV)?</h4>
+<hr />
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>

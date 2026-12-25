@@ -1,0 +1,8 @@
+@model BaiKiemTra.Models.SinhVien
+@{ ViewData["Title"] = "Thêm sinh viên"; }
+<h1>Thêm sinh viên</h1><hr />
+<div class="row"><div class="col-md-8"><form asp-action="Create">
+@await Html.PartialAsync("_SinhVienForm", Model)
+<button type="submit" class="btn btn-primary">Thêm</button><a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form></div></div>
+@section Scripts { @{await Html.RenderPartialAsync("_ValidationScriptsPartial");} }

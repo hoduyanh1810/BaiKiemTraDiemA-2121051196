@@ -1,0 +1,73 @@
+@model IEnumerable<BaiKiemTra.Models.SinhVien>
+@{
+    ViewData["Title"] = "Danh sách sinh viên";
+    var searchString = ViewData["SearchString"] as string;
+    var currentPage = (int)(ViewData["CurrentPage"] ?? 1);
+    var totalPages = (int)(ViewData["TotalPages"] ?? 0);
+}
+
+<h1 class="mb-3">Danh sách sinh viên</h1>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input type="text" name="searchString" value="@searchString" class="form-control" placeholder="Tìm theo mã, họ tên hoặc lớp" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+        <a asp-action="Index" class="btn btn-secondary">Xóa bộ lọc</a>
+    </div>
+</form>
+
+<p><a asp-action="Create" class="btn btn-success">Thêm sinh viên</a></p>
+
+<table class="table table-bordered table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã SV</th>
+            <th>Họ tên</th>
+            <th>Lớp</th>
+            <th>Khoa</th>
+            <th>Ngày sinh</th>
+            <th>Email</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.MaSV</td>
+            <td>@item.HoTen</td>
+            <td>@item.Lop</td>
+            <td>@item.Khoa</td>
+            <td>@item.NgaySinh.ToString("dd/MM/yyyy")</td>
+            <td>@item.Email</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Sửa</a>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Chi tiết</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Xóa</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (totalPages > 1)
+{
+    <nav aria-label="Phân trang">
+        <ul class="pagination">
+            <li class="page-item @(currentPage == 1 ? "disabled" : null)">
+                <a class="page-link" asp-action="Index" asp-route-searchString="@searchString" asp-route-page="@(currentPage - 1)">Trước</a>
+            </li>
+            @for (var i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(i == currentPage ? "active" : null)">
+                    <a class="page-link" asp-action="Index" asp-route-searchString="@searchString" asp-route-page="@i">@i</a>
+                </li>
+            }
+            <li class="page-item @(currentPage == totalPages ? "disabled" : null)">
+                <a class="page-link" asp-action="Index" asp-route-searchString="@searchString" asp-route-page="@(currentPage + 1)">Sau</a>
+            </li>
+        </ul>
+    </nav>
+}

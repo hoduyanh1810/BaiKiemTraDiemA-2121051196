@@ -1,0 +1,21 @@
+@model IEnumerable<BaiKiemTra.Models.KetQuaThi>
+@{
+    ViewData["Title"] = "Kết quả thi";
+    var keyword = ViewData["Keyword"] as string;
+    var trangThai = ViewData["TrangThai"] as string;
+    var kyThiId = ViewData["KyThiId"] as int?;
+    var currentPage = (int)(ViewData["CurrentPage"] ?? 1);
+    var totalPages = (int)(ViewData["TotalPages"] ?? 0);
+}
+<h1>Kết quả thi chuẩn đầu ra</h1>
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-3"><input name="keyword" value="@keyword" class="form-control" placeholder="Mã SV hoặc họ tên" /></div>
+    <div class="col-md-3"><select name="kyThiId" asp-items="ViewBag.KyThis" class="form-select"><option value="">Tất cả kỳ thi</option></select></div>
+    <div class="col-md-2"><select name="trangThai" class="form-select"><option value="">Tất cả trạng thái</option><option value="Đạt" selected="@(trangThai == "Đạt")">Đạt</option><option value="Chưa đạt" selected="@(trangThai == "Chưa đạt")">Chưa đạt</option></select></div>
+    <div class="col-md-4"><button class="btn btn-primary">Lọc</button> <a asp-action="Index" class="btn btn-secondary">Xóa lọc</a> <a asp-action="Create" class="btn btn-success">Thêm kết quả</a> <a asp-action="Export" asp-route-keyword="@keyword" asp-route-kyThiId="@kyThiId" asp-route-trangThai="@trangThai" class="btn btn-outline-dark">Xuất CSV</a></div>
+</form>
+<form asp-action="Import" method="post" enctype="multipart/form-data" class="row g-2 mb-3"><div class="col-md-5"><input type="file" name="file" accept=".csv,text/csv" class="form-control" /></div><div class="col-auto"><button class="btn btn-warning">Nhập CSV hàng loạt</button></div></form>
+<table class="table table-bordered table-striped align-middle"><thead class="table-dark"><tr><th>Mã SV</th><th>Sinh viên</th><th>Kỳ thi</th><th>LT</th><th>TH</th><th>Tổng kết</th><th>Trạng thái</th><th>Số chứng chỉ</th><th>Thao tác</th></tr></thead><tbody>
+@foreach (var item in Model) { <tr><td>@item.SinhVien?.MaSV</td><td>@item.SinhVien?.HoTen</td><td>@item.KyThi?.TenKyThi</td><td>@item.DiemLyThuyet</td><td>@item.DiemThucHanh</td><td>@item.DiemTongKet</td><td><span class="badge @(item.TrangThaiDat == "Đạt" ? "bg-success" : "bg-danger")">@item.TrangThaiDat</span></td><td>@item.SoChungChi</td><td><a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Sửa</a> <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Chi tiết</a> <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Xóa</a></td></tr> }
+</tbody></table>
+@if (totalPages > 1) { <nav><ul class="pagination"><li class="page-item @(currentPage == 1 ? "disabled" : null)"><a class="page-link" asp-route-page="@(currentPage - 1)" asp-route-keyword="@keyword" asp-route-kyThiId="@kyThiId" asp-route-trangThai="@trangThai">Trước</a></li>@for (var i = 1; i <= totalPages; i++) { <li class="page-item @(i == currentPage ? "active" : null)"><a class="page-link" asp-route-page="@i" asp-route-keyword="@keyword" asp-route-kyThiId="@kyThiId" asp-route-trangThai="@trangThai">@i</a></li> }<li class="page-item @(currentPage == totalPages ? "disabled" : null)"><a class="page-link" asp-route-page="@(currentPage + 1)" asp-route-keyword="@keyword" asp-route-kyThiId="@kyThiId" asp-route-trangThai="@trangThai">Sau</a></li></ul></nav> }

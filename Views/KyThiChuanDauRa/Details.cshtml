@@ -1,0 +1,3 @@
+@model BaiKiemTra.Models.KyThiChuanDauRa
+@{ ViewData["Title"] = "Chi tiết kỳ thi"; }
+<h1>Chi tiết kỳ thi</h1><hr /><dl class="row"><dt class="col-sm-3">Mã kỳ thi</dt><dd class="col-sm-9">@Model.MaKyThi</dd><dt class="col-sm-3">Tên kỳ thi</dt><dd class="col-sm-9">@Model.TenKyThi</dd><dt class="col-sm-3">Ngày thi</dt><dd class="col-sm-9">@Model.NgayThi.ToString("dd/MM/yyyy")</dd><dt class="col-sm-3">Điểm đạt</dt><dd class="col-sm-9">@Model.DiemDat</dd><dt class="col-sm-3">Loại chứng chỉ</dt><dd class="col-sm-9">@Model.LoaiChungChi</dd></dl><a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Sửa</a> <a asp-action="Index" class="btn btn-secondary">Quay lại</a>

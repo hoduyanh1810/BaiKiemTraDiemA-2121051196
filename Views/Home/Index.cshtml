@@ -1,8 +1,14 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Dashboard";
 }
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<h1 class="mb-4">Dashboard kết quả chuẩn đầu ra CNTT</h1>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card border-primary"><div class="card-body"><h6 class="text-muted">Tổng thí sinh</h6><h2 class="mb-0">@ViewBag.TotalThiSinh</h2></div></div></div>
+    <div class="col-md-3"><div class="card border-success"><div class="card-body"><h6 class="text-muted">Tỷ lệ đạt</h6><h2 class="mb-0">@ViewBag.TiLeDat%</h2></div></div></div>
+    <div class="col-md-3"><div class="card border-info"><div class="card-body"><h6 class="text-muted">Điểm trung bình</h6><h2 class="mb-0">@ViewBag.DiemTrungBinh</h2></div></div></div>
+    <div class="col-md-3"><div class="card border-secondary"><div class="card-body"><h6 class="text-muted">Số kết quả</h6><h2 class="mb-0">@ViewBag.SoKetQua</h2></div></div></div>
 </div>
+<h3>Số lượng theo kỳ thi</h3>
+<table class="table table-bordered table-striped"><thead class="table-dark"><tr><th>Kỳ thi</th><th>Tổng thí sinh</th><th>Số đạt</th></tr></thead><tbody>
+@foreach (dynamic row in ViewBag.TheoKyThi) { <tr><td>@row.TenKyThi</td><td>@row.Tong</td><td>@row.Dat</td></tr> }
+</tbody></table>

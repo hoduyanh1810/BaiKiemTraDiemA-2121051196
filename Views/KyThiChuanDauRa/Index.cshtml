@@ -1,0 +1,6 @@
+@model IEnumerable<BaiKiemTra.Models.KyThiChuanDauRa>
+@{ ViewData["Title"] = "Quản lý kỳ thi"; }
+<h1>Kỳ thi chuẩn đầu ra</h1><p><a asp-action="Create" class="btn btn-success">Thêm kỳ thi</a></p>
+<table class="table table-bordered table-striped"><thead class="table-dark"><tr><th>Mã kỳ thi</th><th>Tên kỳ thi</th><th>Ngày thi</th><th>Điểm đạt</th><th>Loại chứng chỉ</th><th>Thao tác</th></tr></thead><tbody>
+@foreach (var item in Model) { <tr><td>@item.MaKyThi</td><td>@item.TenKyThi</td><td>@item.NgayThi.ToString("dd/MM/yyyy")</td><td>@item.DiemDat</td><td>@item.LoaiChungChi</td><td><a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Sửa</a> <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Chi tiết</a> <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Xóa</a></td></tr> }
+</tbody></table>
